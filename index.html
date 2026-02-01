@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Encrypt Decrypt Tool</title>
+
+<style>
+:root {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --text: #222;
+    --btn: #667eea;
+    --border: #ccc;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --btn: #38bdf8;
+    --border: #334155;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper {
+    width: 90%;
+    max-width: 900px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.toggle {
+    padding: 6px 14px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    background: var(--btn);
+    color: white;
+}
+
+.container {
+    display: flex;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.box {
+    flex: 1;
+    padding: 25px;
+}
+
+.box:not(:last-child) {
+    border-right: 1px solid var(--border);
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+}
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+button.action {
+    margin-bottom:10px ;
+    width: 100%;
+    padding: 10px;
+    background: var(--btn);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .box:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="top-bar">
+        <h3>🔐 Encrypt / 🔓 Decrypt Tool</h3>
+        <button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Encrypt -->
+        <div class="box">
+            <h2>Encrypt</h2>
+            <input type="text" id="text" placeholder="Enter text">
+            <button class="action" onclick="encryptData()">Encrypt</button>
+            <textarea id="encrypted" placeholder="Encrypted text"></textarea>
+        </div>
+
+        <!-- Decrypt -->
+        <div class="box">
+            <h2>Decrypt</h2>
+            <textarea id="encryptedInput" placeholder="Paste encrypted text"></textarea>
+            <button class="action" onclick="decryptData()">Decrypt</button>
+            <textarea id="decrypted" placeholder="Decrypted text"></textarea>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function encryptData() {
+    const text = document.getElementById("text").value;
+
+    if (!text) {
+        alert("Text required hai");
+        return;
+    }
+
+    // Base64 Encode
+    const encrypted = btoa(unescape(encodeURIComponent(text)));
+
+    document.getElementById("encrypted").value = encrypted;
+    document.getElementById("encryptedInput").value = encrypted;
+}
+
+function decryptData() {
+    const encryptedText = document.getElementById("encryptedInput").value;
+
+    if (!encryptedText) {
+        alert("Encrypted text required hai");
+        return;
+    }
+
+    try {
+        // Base64 Decode
+        const decrypted = decodeURIComponent(escape(atob(encryptedText)));
+        document.getElementById("decrypted").value = decrypted;
+    } catch {
+        document.getElementById("decrypted").value = "Invalid encrypted text!";
+    }
+}
+
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
+
+
+
